@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Android Security Scan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  background:#000;
+  color:#00ff66;
+  font-family: monospace;
+  text-align:center;
+}
+.box{
+  margin-top:40%;
+}
+.bar{
+  width:80%;
+  height:20px;
+  border:1px solid #00ff66;
+  margin:20px auto;
+}
+.fill{
+  height:100%;
+  width:0%;
+  background:#00ff66;
+  transition:width 0.4s;
+}
+.warn{color:red;display:none;}
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>Android Security Scan</h2>
+  <p id="msg">Initializing scan...</p>
+  <div class="bar"><div class="fill" id="fill"></div></div>
+  <p class="warn" id="warn">⚠ Malware Detected!</p>
+</div>
+
+<script>
+let p=0;
+let fill=document.getElementById("fill");
+let msg=document.getElementById("msg");
+let warn=document.getElementById("warn");
+
+let texts=[
+ "Scanning system files...",
+ "Checking installed apps...",
+ "Analyzing SIM data...",
+ "Detecting spyware...",
+ "Verifying system integrity..."
+];
+
+let i=0;
+let interval=setInterval(()=>{
+  p+=10;
+  fill.style.width=p+"%";
+  msg.innerText=texts[i%texts.length];
+  i++;
+  if(p>=70) warn.style.display="block";
+  if(p>=100){
+    clearInterval(interval);
+    msg.innerText="😂 اتشدّ عليك — مفيش أي فيرس";
+    warn.style.display="none";
+  }
+},600);
+</script>
+</body>
+</html>
